@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consent Form</title>
+  <!-- Include your custom CSS styles here -->
+  <style>
+    /* Your CSS styles here */
+    * {
+      -webkit-box-sizing: border-box;
+      -moz-box-sizing: border-box;
+      box-sizing: border-box;
+    }
+
+    .jspsych-display-element {
+    background-color: #ffffff;
+    }
+
+
+    /* Add the banner styles */
+    .banner {
+      background: #1f628f;
+      color: white;
+      text-align: center;
+      padding: 50px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+    }
+    
+     /* Add styles for the university logo container */
+    .university-logo-container {
+      width: 100%; /* Ensure the container spans the full width */
+      text-align: center; /* Center-align the logo within the container */
+      margin-top: 100px; /* Add some space above the logo, adjust as needed */
+    }
+
+    .university-logo {
+      width: 100%; /* Make the logo fill the width of the container */
+      height: auto; /* Maintain the image's aspect ratio */
+    }
+
+
+
+    /* Centered container for consent form content */
+    .content-container {
+      max-width: 800px; /* Adjust the width as needed */
+      margin: 0 auto; /* Center the container horizontally */
+      padding: 20px;
+      text-align: justify; /* Justify the text */
+      margin-top: 180px; /* Add top margin to push content below the banner */
+    }
+
+    .consent-title {
+      font-weight: bold;
+      text-align: left; /* Align titles to the left */
+    }
+
+    /* Button styles */
+    .consent-button {
+      background-color: #3db864;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      text-align: center;
+    }
+
+    .consent-button:hover {
+      background-color: #f44336;
+    }
+
+
+    /* Rest of your CSS styles */
+  </style>
+</head>
+<body>
+  <!-- Your banner with university logo -->
+  <div class="banner">
+    Consent for Your Participation in The Study <br>
+    "Similarity of Naturalistic Images"
+  </div>
+
+  <!-- Centered container for consent form content -->
+  <div class="content-container">
+
+    <p class="consent-title">Thank you for your interest in participating in our study!</p>
+    <p>
+      Here we will explain to you the experimental procedure, present the potential risk, and inform you about the privacy policy regarding your personal data.
+    </p>
+
+    <p class="consent-title">Purpose and duration of the experiment</p>
+    <p>
+      In this experiment, we aim to explore how people perceive the similarity between images. We will show you some images and we will ask you to judge how similar they are to one another. Detailed instructions will be provided on screen before the experiment begins. The experiment will last maximum 1h.
+    </p>
+
+    <p class="consent-title">Voluntariness of participation</p>
+    <p>
+      Participation in this study is voluntary. You can withdraw your participation at any time without stating any reason and without any adverse consequences. You may stop the experiment and revoke the declaration of consent at any time. You have the right to enter an objection to the further processing of your data and demand its deletion. In this case, please refer to the experimenter.
+    </p>
+
+    <p class="consent-title">Data protection</p>
+    <p>
+      Via your Prolific ID we have access to the data that you have provided to Prolific, such as for example your age and gender. However, the subject matter of the study is exclusively the experimental data, which will be statistically aggregated and used as a basis for scientific publication. The data will be analyzed by the principal investigator and the lab members. Please note that it is good scientific practice to store the experimental data for 10 years and if requested, make it available in anonymized form to other researchers.
+    </p>
+
+    <!-- Add more content sections here -->
+
+    <p class="consent-title">Consent form</p>
+    <p>
+      Hereby I confirm that I have received and read the participant information above. I have been informed about the goal, background and purpose as well as the risks of this online study.
+      I understand the regulations about the collection of experimental and personal data and the pseudonymization methods and I agree with the outlined use of this data. I agree that the collected experimental data will be analyzed anonymously and the resulting outcomes will be published. I understand that my participation is voluntary and that I am free to withdraw at any time without giving a reason and without any adverse consequences. I can request the deletion of my data.
+    </p>
+
+    <p>
+      <input type="checkbox" id="consent_checkbox" />
+      I agree to take part in this study.
+    </p>
+    <button type="button" id="start" class="consent-button">Start Experiment</button>
+
+    <div class="university-logo-container">
+      <img src="assets/ui/all_logos.png" alt="University Logo" class="university-logo">
+    </div>
+
+  </div>
+
+</body>
+</html>

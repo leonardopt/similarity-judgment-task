@@ -1,0 +1,102 @@
+@import "~jspsych/css/jspsych.css";
+
+.jspsych-display-element {
+  background-color: #CCCCCC;
+}
+
+.hidden-cursor {
+  // Define the cursor property as "none"
+  cursor: none;
+}
+
+body.show-cursor, html.show-cursor {
+  cursor: auto;
+}
+
+
+// Define variables
+$max-dimension: 15vw;
+$max-dimension-dot: 1vw;
+
+#trial-container {
+  position: relative;
+  height: $max-dimension * 2.1 ; // Adjust the height as needed
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#message-div {
+  position: fixed; /* or absolute */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%; /* or any specific width */
+  text-align: center;
+  background-color: white; /* or any color */
+  padding: 20px; /* or any padding */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Optional: adds a shadow for better visibility */
+  z-index: 1000; /* Ensure it's above other content */
+}
+
+#browser-compatibility-message {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translate(-50%, -20%);
+  background-color: white;
+  border: 1px solid #ccc;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 1000; // High z-index to ensure visibility
+  text-align: center;
+  max-width: 90%;
+  display: none; // Start hidden, show via JS if needed
+}
+
+.anchor-image {
+  position: absolute;
+  top: -1%; // Adjust as needed
+  transform: translateX(-50%);
+  left: 0%;
+  max-width: $max-dimension; // Adjust as needed
+  max-height: $max-dimension; // Adjust as needed
+}
+
+.probe-image-left {
+  position: absolute;
+  bottom: -1%;
+  left: 0%; /* Change this to 'right: 0%;' */
+  transform: translate(-107.2%, 0%); /* Change this to 'transform: translate(106%, 0%);' */
+  max-width: $max-dimension; /* Adjust as needed */
+  max-height: $max-dimension; /* Adjust as needed */
+}
+
+.probe-image-right {
+  position: absolute;
+  bottom: -1%;
+  right: 0%; /* Change this to 'left: 0%;' */
+  transform: translate(107.2%, 0%); /* Change this to 'transform: translate(-106%, 0%);' */
+  max-width: $max-dimension; /* Adjust as needed */
+  max-height: $max-dimension; /* Adjust as needed */
+}
+
+
+.fixation-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: $max-dimension-dot; // Use viewport width (vw) for responsiveness
+  height: $max-dimension-dot; // Keep the height the same as width to maintain aspect ratio
+  z-index: 10; // Ensure it's above other content
+}
+
+.selected-image {
+  box-shadow: 0 0 10px 5px rgba(0, 255, 0, 0.7); // Green glow
+  // Adjust the parameters as needed:
+  // The first two values (0 0) are the horizontal and vertical offsets of the shadow.
+  // The third value (10px) is the blur radius.
+  // The fourth value (5px) is the spread radius.
+  // The color value (rgba(0, 255, 0, 0.7)) is the color and opacity of the glow.
+}

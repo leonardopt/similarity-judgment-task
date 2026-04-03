@@ -1,0 +1,10 @@
+img-interpol-000.png -> img-training-00.png
+img-interpol-001.png -> img-training-01.png
+img-interpol-015.png -> img-training-02.png
+img-interpol-023.png -> img-training-03.png
+img-interpol-035.png -> img-training-04.png
+img-interpol-040.png -> img-training-05.png
+img-interpol-049.png -> img-training-06.png
+img-interpol-056.png -> img-training-07.png
+img-interpol-069.png -> img-training-08.png
+img-interpol-099.png -> img-training-09.png

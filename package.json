@@ -1,4 +1,8 @@
 {
+  "name": "similarity-judgment-task",
+  "version": "1.0.0",
+  "description": "jsPsych experiment for image similarity judgments with JATOS/Prolific support.",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "jspsych": "jspsych -e experiment",

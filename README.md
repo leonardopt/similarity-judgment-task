@@ -1,63 +1,121 @@
-# Similarity Judgment Task Experiment
+# Similarity Judgment Task
 
-This project contains a web-based experiment designed to estimate the similarity function between given images, implemented using the jsPsych library.
+This repository contains the task implementation for an online behavioral study on perceived similarity between naturalistic images. 
 
-## Overview
+The web-based `jsPsych` experiment collects three-alternative similarity judgments on AI-generated image stimuli. The production experiment is built from `src/experiment.js` with `jspsych-builder`, uses Git LFS for large stimulus assets, and can run locally for development or inside JATOS for deployment to Prolific.
 
-Participants in the experiment are asked to judge which of two images is most similar to a reference image. The experiment includes a series of trials, each presenting a fixation target followed by a set of images to compare. Participants' responses and reaction times are recorded for analysis.
+## Study Context
 
-## Getting Started
+This project belongs to a three-stage study pipeline:
 
-To run the experiment locally, you will need to have a web server set up. If you do not have a web server, you can use server software like Apache or Nginx, or for development purposes, you can use a simple HTTP server in Python.
+1. Stage 1: synthesis and model-based perceptual scaling of the stimulus set
+2. Stage 2: psychophysical validation via similarity judgements
+3. Stage 3: behavioral validation in a delayed match-to-sample task
 
-### Prerequisites
+This repository is for Stage 2 infrastructure. It serves design allocation and participant submission handling used during psychophysical similarity-judgement data collection.
 
-- A modern web browser (the experiment is optimized for Google Chrome).
-- A local or remote web server.
-- [Node.js](https://nodejs.org/) (optional, for development purposes).
+## Task Overview
 
-### Installation
+- Each trial presents one anchor image and two probe images
+- Participants choose which probe is more similar to the anchor
+- The experiment includes consent, instructions, comprehension checks, practice trials, main trials, breaks, and an end screen
+- The runtime supports local testing as well as JATOS/Prolific deployment
 
-1. Clone the repository to your local machine or download the ZIP file and extract it.
-2. Place the contents of the repository in your web server's root directory.
-3. Ensure the `assets` directory contains all the necessary images and the `design-001.json` file with the trial design.
+## Research Notes
 
-### Running the Experiment
+- The consent flow and participant messaging are included in `assets/ui/consent_form.html`
+- Participant routing is designed for Prolific recruitment and JATOS deployment
+- Design-batch assignment is handled through the allocator endpoint so participants can be distributed across predefined trial sets
+- Trial timing, browser constraints, and asset paths are centralized in `src/experiment_config.js`
 
-1. Open your web browser and navigate to the experiment's index page (e.g., `http://localhost/index.html` if running on a local server).
-2. The experiment will begin with a consent form, followed by instructions, and then the main task.
+## What This Repo Contains
 
-## Experiment Structure
+- Experiment source code in `src/`
+- Styling in `styles/`
+- Task and training assets in `assets/`
+- jsPsych build configuration via `package.json`
 
-The experiment is divided into several sections:
-- A consent form (`consent_form.html`).
-- Instruction screens.
-- Practice trials.
-- Main task trials.
-- A break screen that appears every 60 trials.
-- An end screen that thanks the participant and ends the experiment.
+## Repository Structure
 
-## Customization
+- `src/experiment.js`: canonical experiment entrypoint
+- `src/experiment_config.js`: central configuration for timings, paths, and browser checks
+- `styles/experiment.scss`: experiment styling
+- `assets/design_training/`: practice-trial design JSON
+- `assets/design_batches/`: main task design batches assigned by the allocator API
+- `assets/stimuli_training/`: practice images
+- `assets/stimuli_task/`: main stimulus set tracked with Git LFS
+- `assets/ui/`: consent form and instructional UI assets
 
-To customize the experiment, edit the `design-001.json` file to change the trials and the `styles/experiment.scss` file to alter the styling.
+## Requirements
 
-## Data Collection
+- Node.js 18+ recommended
+- npm
+- Git LFS
 
-The responses are saved locally as a CSV file which can be configured in the `experiment.js` file. 
+Install Git LFS before cloning if you want the full stimulus set:
 
-## Contributing
+```bash
+git lfs install
+git clone <repo-url>
+cd similarity-judgment-task
+npm install
+```
 
-Contributions to the project are welcome. Please fork the repository and submit a pull request with your changes.
+## Local Development
 
-## License
+Start the experiment locally:
 
-This project is open-sourced under the MIT License. See the LICENSE file for more details.
+```bash
+npm run start
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Create a JATOS-compatible package:
+
+```bash
+npm run jatos
+```
+
+When running outside JATOS, the experiment generates test participant, study, and session IDs automatically.
+
+## Runtime Integrations
+
+The experiment supports two runtime modes:
+
+- Local development: generates test IDs and runs without JATOS
+- JATOS + Prolific: reads `PROLIFIC_PID`, `STUDY_ID`, and `SESSION_ID` from JATOS URL parameters
+
+During startup, the experiment also contacts the allocator endpoint at `https://similarity-judgment-task.vercel.app/` to reserve a design batch and record the participant assignment.
+
+## Data Flow
+
+- Practice trials are loaded from `assets/design_training/design_training.json`
+- Main-task design files are fetched from `assets/design_batches/`
+- Stimuli are preloaded from `assets/stimuli_training/` and `assets/stimuli_task/`
+- jsPsych trial data is stored in-session and can be submitted to JATOS during breaks and at experiment end
+
+## Citation And References
+
+If you use this repository in academic work, please cite:
+
+> Pettini, L., Bogler, C., Doeller, C., & Haynes, J.-D. (2025). Synthesis and perceptual scaling of high-resolution naturalistic images using Stable Diffusion. *Behavior Research Methods, 58*(1), 24.  
+> https://doi.org/10.3758/s13428-025-02889-8
 
 ## Contact
 
-For questions and feedback, please contact [Leonardo Pettini](https://github.com/lpettini).
+For questions about the study or repository, contact [Leonardo Pettini](https://github.com/lpettini).
 
-## Acknowledgments
+## Notes For Public Use
 
-- [jsPsych](https://www.jspsych.org/) library for providing the framework to build this experiment.
-- Participants and contributors who have helped to improve the experiment.
+- Large assets are tracked with Git LFS; a plain Git clone without LFS will not fetch the full stimuli
+- Generated folders such as `.jspsych-builder/`, `packaged/`, `build/`, and `dist/` are intentionally ignored
+- Legacy or scratch assets that are not needed for the public source tree should stay untracked
+
+## License
+
+MIT. See `LICENSE`.
